@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+    <h:head>
+        <title>Login - Arrupe Studios</title>
+        <h:outputStylesheet library="css" name="styles.css"/>
+    </h:head>
+    <h:body styleClass="login-page">
+        <h:form styleClass="login-card">
+            <div class="login-title">Arrupe Studios</div>
+            <div class="login-subtitle">Login</div>
+
+            <h:outputLabel for="username" value="Username:"/>
+            <h:inputText id="username" value="#{login.username}" styleClass="login-input"/>
+
+            <h:outputLabel for="password" value="Password:"/>
+            <h:inputSecret id="password" value="#{login.password}" styleClass="login-input"/>
+
+            <h:commandButton value="Login" action="#{login.login}" styleClass="login-button"/>
+
+            <h:outputText value="#{login.message}" styleClass="login-message"/>
+        </h:form>
+    </h:body>
+</html>

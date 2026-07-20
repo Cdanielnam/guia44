@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Home - Arrupe Studios</title>
+        <h:outputStylesheet library="css" name="styles.css"/>
+    </h:head>
+    <h:body>
+        <div class="home-header">Arrupe Studios</div>
+
+        <h:form>
+            <h:dataTable value="#{empleadoBean.empleados}" var="emp" styleClass="employee-table">
+                <h:column>
+                    <f:facet name="header">Nombre</f:facet>
+                    <h:outputText value="#{emp.nombre}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Código</f:facet>
+                    <h:outputText value="#{emp.codigo}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Área</f:facet>
+                    <h:outputText value="#{emp.area}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Sueldo</f:facet>
+                    <h:outputText value="#{emp.sueldo}"/>
+                </h:column>
+                <h:column>
+                    <f:facet name="header">Acciones</f:facet>
+                    <h:commandButton value="Edit" action="#{empleadoBean.editar(emp)}" styleClass="btn-edit"/>
+                    <h:commandButton value="Delete" action="#{empleadoBean.eliminar(emp)}" styleClass="btn-delete"/>
+                </h:column>
+            </h:dataTable>
+
+            <h:panelGroup layout="block" rendered="#{empleadoBean.editando}">
+                <fieldset class="edit-form">
+                    <legend>Edit Employee</legend>
+                    <table class="edit-grid">
+                        <tr>
+                            <td><h:outputLabel value="Nombre:" styleClass="edit-label"/></td>
+                            <td><h:inputText value="#{empleadoBean.seleccionado.nombre}" styleClass="edit-input"/></td>
+                        </tr>
+                        <tr>
+                            <td><h:outputLabel value="Código:" styleClass="edit-label"/></td>
+                            <td><h:inputText value="#{empleadoBean.seleccionado.codigo}" styleClass="edit-input"/></td>
+                        </tr>
+                        <tr>
+                            <td><h:outputLabel value="Área:" styleClass="edit-label"/></td>
+                            <td><h:inputText value="#{empleadoBean.seleccionado.area}" styleClass="edit-input"/></td>
+                        </tr>
+                        <tr>
+                            <td><h:outputLabel value="Sueldo:" styleClass="edit-label"/></td>
+                            <td><h:inputText value="#{empleadoBean.seleccionado.sueldo}" styleClass="edit-input"/></td>
+                        </tr>
+                        <tr>
+                            <td><h:commandButton value="Update" action="#{empleadoBean.actualizar}" styleClass="btn-update"/></td>
+                            <td><h:commandButton value="Cancel" action="#{empleadoBean.cancelar}" immediate="true" styleClass="btn-cancel"/></td>
+                        </tr>
+                    </table>
+                </fieldset>
+            </h:panelGroup>
+        </h:form>
+    </h:body>
+</html>
